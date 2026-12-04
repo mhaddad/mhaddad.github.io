@@ -1,0 +1,91 @@
+---
+// Depoimentos de quem passou pelo serviço: citação, nome e cargo.
+interface Props {
+  items: { quote: string; name: string; role: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="testimonials">
+  {
+    items.map((item) => (
+      <li>
+        <figure>
+          <blockquote>
+            <p>{item.quote}</p>
+          </blockquote>
+          <figcaption>
+            <span class="name">{item.name}</span>
+            <span class="role">{item.role}</span>
+          </figcaption>
+        </figure>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .testimonials {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    margin: 0;
+    padding: var(--space-24) var(--space-32);
+    background: var(--surface);
+    border: var(--border-width) solid var(--border);
+    border-left: var(--border-quote) solid var(--accent);
+    border-radius: var(--radius-m);
+  }
+
+  blockquote {
+    margin: 0;
+  }
+
+  blockquote p {
+    font-size: var(--fs-16);
+    font-style: italic;
+    line-height: var(--lh-body);
+  }
+
+  blockquote p::before {
+    content: '“';
+  }
+
+  blockquote p::after {
+    content: '”';
+  }
+
+  figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .name {
+    font-family: var(--font-display);
+    font-size: var(--fs-17);
+    font-weight: 600;
+  }
+
+  .role {
+    color: var(--text-muted);
+    font-size: var(--fs-14);
+    line-height: var(--lh-snug);
+  }
+
+  @media (max-width: 767px) {
+    figure {
+      padding: var(--space-20) var(--space-24);
+    }
+  }
+</style>

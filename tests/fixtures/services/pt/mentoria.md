@@ -29,6 +29,10 @@ structure:
   - title: Materiais de teste (pt)
     text: Texto de materiais (pt).
 format: Formato de teste (pt)
+testimonials:
+  - quote: Depoimento de teste (pt).
+    name: Pessoa de teste (pt)
+    role: Cargo de teste (pt)
 ctaLabel: Botão de mentoria pt
 ctaText: Texto lateral de mentoria pt.
 whatsappMessage: Mensagem de mentoria em pt & teste

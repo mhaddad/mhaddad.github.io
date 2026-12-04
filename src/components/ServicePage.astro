@@ -4,6 +4,7 @@ import Boxes from './Boxes.astro';
 import CheckList from './CheckList.astro';
 import TalkList from './TalkList.astro';
 import ServiceSteps from './ServiceSteps.astro';
+import Testimonials from './Testimonials.astro';
 import WhatsAppButton from './WhatsAppButton.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { otherLang, t, type Lang } from '../i18n/ui';
@@ -19,7 +20,7 @@ interface Props {
 
 const { lang, serviceKey, services, articles } = Astro.props;
 const service = serviceFor(services, serviceKey, lang);
-const { label, title, description, subtitle, audience, problem, topics, steps, structure, format, formats, ctaLabel, ctaText, whatsappMessage } =
+const { label, title, description, subtitle, audience, problem, topics, steps, structure, format, formats, ctaLabel, ctaText, whatsappMessage, testimonials } =
   service.data;
 const related = relatedArticlesFor(service, articles);
 const allTalks = await getAllTalks();
@@ -83,6 +84,15 @@ const relatedTalks = (service.data.relatedTalks ?? []).flatMap((id) => allTalks.
         <h2 id="steps-heading" class="section-title mono">{t(lang, 'services.steps')}</h2>
         <ServiceSteps steps={steps} />
       </section>
+
+      {
+        testimonials.length > 0 && (
+          <section aria-labelledby="testimonials-heading">
+            <h2 id="testimonials-heading" class="section-title mono">{t(lang, 'services.testimonials')}</h2>
+            <Testimonials items={testimonials} />
+          </section>
+        )
+      }
 
       {
         relatedTalks.length > 0 && (

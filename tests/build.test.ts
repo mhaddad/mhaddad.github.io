@@ -868,10 +868,30 @@ describe('páginas de serviço — Onda 3', () => {
     const related = /<section aria-labelledby="related-heading"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
 
     // Assert
-    expect(sections).toEqual(['Para quem é', 'Temas e abordagens', 'Estrutura da mentoria', 'Como funciona', 'Artigos relacionados']);
+    expect(sections).toEqual(['Para quem é', 'Temas e abordagens', 'Estrutura da mentoria', 'Como funciona', 'Depoimentos', 'Artigos relacionados']);
     expect(steps).toBe(3);
     expect(related).toContain('href="/artigos/primeiro-artigo/"');
     expect(related).toContain('href="/artigos/segundo-artigo/"');
+  });
+
+  it('deve mostrar os depoimentos depois dos passos, com citação, nome e cargo, e só na mentoria', () => {
+    // Arrange
+    const mentoria = page('mentoria/index.html');
+    const mentoring = page('en/mentoring/index.html');
+    const palestras = page('palestras/index.html');
+
+    // Act
+    const section = (html: string) => /<section aria-labelledby="testimonials-heading"[\s\S]*?<\/section>/.exec(html)?.[0] ?? '';
+    const order = ['steps-heading', 'testimonials-heading'].map((id) => mentoria.indexOf(`id="${id}"`));
+
+    // Assert
+    expect(section(mentoria)).toContain('Depoimento de teste (pt).');
+    expect(section(mentoria)).toContain('Pessoa de teste (pt)');
+    expect(section(mentoria)).toContain('Cargo de teste (pt)');
+    expect(section(mentoring)).toContain('Testimonials');
+    expect(section(mentoring)).toContain('Depoimento de teste (en).');
+    expect(order[1]).toBeGreaterThan(order[0] ?? 0);
+    expect(palestras).not.toContain('testimonials-heading');
   });
 
   it('deve mostrar a estrutura da mentoria entre os temas e os passos, e só nela', () => {

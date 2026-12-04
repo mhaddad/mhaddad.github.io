@@ -36,6 +36,16 @@ steps:
     text: We develop a personalized roadmap with development priorities and KPIs to guide the journey.
   - title: Execution and adjustment
     text: Mentoring sessions, continuous follow-up and course calibration as you move forward.
+testimonials:
+  - quote: "I already knew Matheus through the partners of Lambda3, where I worked, and from agile events connected to the HR practices I studied, which are part of how I work. After the company was sold, I was hired by the acquiring company, and the mentoring helped me gain clarity about the context I was in, as well as map development opportunities inside an organization where I had no clear sense of growth and a complex set of values. Sharing that view, thinking through actions and considering scenarios was very important. It helped me throughout my journey and broadened my view of my career."
+    name: Patrícia Kost
+    role: Head of People at Coaktion
+  - quote: "Matheus was my mentor in the first months of DocNEasy, when we were defining the product's direction and structuring the team's work. With his experience and a practical eye, he helped me organize my ideas and question decisions I had not yet seen clearly. That exchange contributed a great deal to the maturing of the business and to the way I work as a manager."
+    name: Vitor Ferreira
+    role: Federal External Control Auditor and co-founder of Sumday Software
+  - quote: "My mentoring with Matheus focused on understanding how to build collaboration processes grounded in agile principles, and on looking at the collaboration processes I lead in my role through an agile lens. The process was extremely important for me to organize my thoughts and put on paper a structure to present to the teams that would make our day-to-day collaboration easier."
+    name: Luísa Feiten Bonin
+    role: Community Engagement Advisor at adidas Foundation
 ctaLabel: Request a trial session
 ctaText: Tell me about your leadership moment.
 whatsappMessage: Hi Matheus! I saw the Mentoring page on your website and would like to schedule a trial session.

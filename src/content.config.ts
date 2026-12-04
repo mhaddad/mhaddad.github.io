@@ -131,6 +131,9 @@ const services = defineCollection({
     ctaLabel: z.string().min(1),
     ctaText: z.string().min(1),
     whatsappMessage: z.string().min(1),
+    testimonials: z
+      .array(z.object({ quote: z.string().min(1), name: z.string().min(1), role: z.string().min(1) }))
+      .default([]),
     relatedArticles: z.array(z.string()).default([]),
     relatedTalks: z.array(z.string()).default([]),
   }),
