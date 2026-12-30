@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { absoluteUrl, articlePath, categoryPath, routePath } from './routes';
+import { absoluteUrl, articlePath, bookPath, categoryPath, routePath } from './routes';
 
 describe('mapa de rotas', () => {
   it('deve seguir o contrato de URLs do plano quando consultado por chave e idioma', () => {
@@ -35,6 +35,14 @@ describe('mapa de rotas', () => {
     // Assert
     expect(pt).toBe('/artigos/meu-artigo/');
     expect(en).toBe('/en/articles/my-article/');
+  });
+
+  it('deve montar o caminho do livro dentro de Livros, com barra final, nos dois idiomas', () => {
+    // Act
+    const paths = [bookPath('pt', 'meu-livro'), bookPath('en', 'meu-livro')];
+
+    // Assert
+    expect(paths).toEqual(['/livros/meu-livro/', '/en/books/meu-livro/']);
   });
 
   it('deve usar o slug do idioma quando monta o caminho da categoria', () => {

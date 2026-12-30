@@ -115,7 +115,7 @@ describe('página Sobre', () => {
     expect(unlinked).toEqual([]);
   });
 
-  it('deve cobrir formação, mestrado em IA, agilidade, ensino, Feedback Canvas, educação inovadora na Lumiar e IA', () => {
+  it('deve cobrir formação, mestrado em IA, agilidade, ensino, Feedback Canvas, educação na Lumiar, IA e Resistência humana', () => {
     // Arrange
     const topics: [string, RegExp, RegExp][] = [
       ['mestrado em IA', /[Mm]estre em Inteligência Artificial/, /master's in Artificial Intelligence/],
@@ -123,8 +123,9 @@ describe('página Sobre', () => {
       ['temas do ensino', /empreendedorismo digital, design organizacional e novas abordagens de gestão/, /digital entrepreneurship, organizational design and new approaches to management/],
       ['agilidade', /agilidade/, /[Aa]gility/],
       ['Feedback Canvas e livro de 2025', /Feedback Canvas[\s\S]*2025/, /Feedback Canvas[\s\S]*2025/],
-      ['educação inovadora, Metodologia Lumiar, relevância e IA', /educação inovadora[\s\S]*Metodologia Lumiar[\s\S]*relevância[\s\S]*tempos de IA/, /[Ii]nnovative education[\s\S]*Lumiar Methodology[\s\S]*relevance[\s\S]*age of AI/],
+      ['educação, Metodologia Lumiar, relevância e IA', /A educação também[\s\S]*Metodologia Lumiar[\s\S]*relevância[\s\S]*Com a IA/, /Education is also[\s\S]*Lumiar Methodology[\s\S]*relevance[\s\S]*With AI/],
       ['adoção de IA e agentes', /orquestração de agentes de IA/, /orchestration of AI agents/],
+      ['livro Resistência humana', /Resistência humana/, /Resistência humana/],
     ];
 
     // Act
@@ -145,15 +146,17 @@ describe('página Sobre', () => {
     expect([count('pt'), count('en')]).toEqual([1, 1]);
   });
 
-  it('deve evitar travessão e linkar o livro pela página do próprio site', () => {
+  it('deve evitar travessão e linkar cada livro pela página dele no próprio site', () => {
     // Arrange
     const text = (lang: 'pt' | 'en') => about[lang].bio.join('\n');
 
     // Assert
     expect(text('pt')).not.toMatch(/[—–]/);
     expect(text('en')).not.toMatch(/[—–]/);
-    expect(text('pt')).toContain('](/livros/)');
-    expect(text('en')).toContain('](/en/books/)');
+    for (const slug of ['feedback-canvas', 'resistencia-humana']) {
+      expect(text('pt')).toContain(`](/livros/${slug}/)`);
+      expect(text('en')).toContain(`](/en/books/${slug}/)`);
+    }
   });
 });
 

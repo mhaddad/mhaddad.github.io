@@ -1,0 +1,30 @@
+# Livro Resistência humana. Copy adaptada da descrição do KDP e da nota do autor
+# (projeto livro-transformacao-digital-ia, publicacao/kdp-metadados-v2.md).
+lang: pt
+order: 1
+title: Resistência humana
+subtitle: Cultura organizacional, liderança e transformação digital na era da IA
+description: A principal resistência à transformação digital é humana. Livro de Matheus Haddad sobre cultura, liderança e adoção da IA nas empresas.
+cover: ../../../assets/books/resistencia-humana.png
+coverAlt: Capa do livro Resistência humana, de Matheus Haddad, nas versões impressa e digital
+buyUrl: https://www.amazon.com.br/dp/B0HY94Y1FM
+about:
+  - A principal resistência à transformação digital é humana. A inteligência artificial ficou ao alcance de quase todas as empresas, e qualquer organização pode contratar os mesmos modelos que as concorrentes usam. Ainda assim, poucas conseguem mudar a forma como decidem, coordenam e executam o trabalho.
+  - Parto de uma ideia simples, a de que toda inovação contraria três tendências que levamos para dentro das organizações. O apego à consistência, a aversão ao risco e o desconforto com a incerteza moldam a cultura das empresas e influenciam as decisões de quem as lidera, inclusive de quem conduz a transformação.
+  - Os conceitos aparecem em casos de empresas como iFood, Klarna, Nokia, Nubank, Carrefour e TOTVS, e na minha experiência à frente de empresas que mudaram a forma de trabalhar por causa da IA, com o que deu certo, o que deu errado e o que ainda está em aberto. Cada capítulo termina com primeiros passos para aplicar as ideias na sua organização.
+audience:
+  - Executivos e gestores que precisam decidir sobre IA sem ser especialistas no assunto.
+  - Líderes de tecnologia que passaram a responder pela transformação da empresa.
+  - Empreendedores e donos de empresas sem uma grande área de tecnologia para conduzir o tema.
+contents:
+  - title: Do digital à inteligência artificial
+    text: Por que a tecnologia nunca foi o principal obstáculo e o que muda quando a IA passa a agir como agente.
+  - title: A resistência humana
+    text: As três tendências que toda inovação contraria, como a cultura as transforma em hábito coletivo e o papel de quem lidera.
+  - title: As dimensões da transformação
+    text: Estratégia sob incerteza, inovação por etapas, estrutura para pessoas e agentes de IA, governança e confiança.
+  - title: Os primeiros passos
+    text: A adoção da IA como mudança do trabalho e os critérios para separar evidência de promessa antes de investir.
+relatedArticles:
+  - transformacao-digital-e-ia-a-inteligencia-oculta-por-tras-da-resistencia
+  - transformacao-digital-e-ia-quando-o-roadmap-tem-a-forma-do-organograma

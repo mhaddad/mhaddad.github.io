@@ -1,0 +1,30 @@
+# Resistência humana book (English version of the page; the book itself is in Portuguese).
+# buyUrl is missing: once the Amazon link is set, the "Buy on Amazon" button shows up.
+lang: en
+order: 1
+title: Resistência humana
+subtitle: "Human Resistance: organizational culture, leadership and digital transformation in the age of AI"
+description: The main resistance to digital transformation is human. A book by Matheus Haddad on culture, leadership and AI adoption in companies.
+cover: ../../../../src/assets/books/resistencia-humana.png
+coverAlt: Cover of the book Resistência humana by Matheus Haddad, in print and digital editions
+note: Written in Portuguese.
+about:
+  - The main resistance to digital transformation is human. Artificial intelligence is now within reach of almost every company, and any organization can buy the same models its competitors use. Even so, few manage to change the way they decide, coordinate and get work done.
+  - I start from a simple idea, that every innovation goes against three tendencies we bring into organizations. Attachment to consistency, risk aversion and discomfort with uncertainty shape company culture and influence the decisions of those who lead, including the people driving the transformation.
+  - The concepts come to life in cases from companies such as iFood, Klarna, Nokia, Nubank, Carrefour and TOTVS, and in my own experience leading companies that changed the way they work because of AI, with what went right, what went wrong and what is still open. Each chapter ends with first steps for applying the ideas in your organization.
+audience:
+  - Executives and managers who need to make decisions about AI without being specialists.
+  - Technology leaders who are now accountable for their company's transformation.
+  - Entrepreneurs and business owners without a large technology department to lead the way.
+contents:
+  - title: From digital to artificial intelligence
+    text: Why technology was never the main obstacle, and what changes when AI starts to act as an agent.
+  - title: Human resistance
+    text: The three tendencies every innovation goes against, how culture turns them into collective habit, and the role of those who lead.
+  - title: The dimensions of transformation
+    text: Strategy under uncertainty, staged innovation, structure for people and AI agents, governance and trust.
+  - title: The first steps
+    text: AI adoption as a change in the work itself, and criteria for telling evidence from promise before investing.
+relatedArticles:
+  - fixture-primeiro
+  - fixture-segundo

@@ -39,7 +39,7 @@ describe('validateBooks', () => {
 
   it('deve listar o artigo que não existe, o rascunho e a mídia que não está no acervo', () => {
     // Arrange
-    const books = [book('pt/livro', { relatedArticles: ['a', 'rascunho', 'inexistente'], relatedTalks: ['palestra-1', 'fantasma'] })];
+    const books = [book('pt/livro', { relatedArticles: ['a', 'rascunho', 'inexistente'], relatedTalks: ['palestra-1', 'fantasma'] }), book('en/livro')];
 
     // Act
     const problems = problemsOf(books, articles, talks);
@@ -50,5 +50,13 @@ describe('validateBooks', () => {
       'pt/livro: artigo relacionado "inexistente" não está publicado em pt',
       'pt/livro: mídia relacionada "fantasma" não existe no acervo',
     ]);
+  });
+
+  it('deve acusar o livro que só existe em um idioma', () => {
+    // Act
+    const problems = problemsOf([book('pt/livro')], articles, talks);
+
+    // Assert
+    expect(problems).toEqual(['pt/livro: falta o par em en/livro']);
   });
 });

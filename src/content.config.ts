@@ -99,8 +99,10 @@ const books = defineCollection({
       description: z.string().min(1).max(DESCRIPTION_MAX),
       cover: image(),
       coverAlt: z.string().min(1),
-      buyUrl: z.url(),
-      siteUrl: z.url(),
+      // Sem link de compra ou site próprio, o botão correspondente não aparece.
+      buyUrl: z.url().optional(),
+      siteUrl: z.url().optional(),
+      note: z.string().min(1).optional(),
       about: z.array(z.string().min(1)).min(1),
       audience: z.array(z.string().min(1)).min(1),
       contents: z.array(item).min(1),

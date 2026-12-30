@@ -42,7 +42,7 @@ O `npm test` termina com `astro sync` para restaurar os tipos do conteúdo real.
 
 - **Artigos:** vêm do vault do Obsidian. A skill `publicar-artigo` (em `.claude/skills/`) lê a nota, converte, traduz para o inglês, valida e publica o par PT/EN.
 - **HTML nos artigos:** `<script>` e iframes fora da lista não passam no build. Valem apenas o YouTube (`youtube-nocookie.com`), mapas do Google (My Maps e embed padrão) e apresentações do SlideShare (`embed_code/key/`). Ver `.darkside/darkside-agents/security.md`.
-- **Mídia, empresas e livros:** editados nos arquivos YAML de `src/content/`.
+- **Mídia, empresas e livros:** editados nos arquivos YAML de `src/content/`. Cada livro é um par de arquivos com o mesmo nome em `books/pt/` e `books/en/`; o nome vira o endereço (`/livros/<nome>/`).
 
 ## Publicação
 

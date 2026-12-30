@@ -25,6 +25,10 @@ export function articlePath(lang: Lang, slug: string): string {
   return `${routes.articles[lang]}${slug}/`;
 }
 
+export function bookPath(lang: Lang, slug: string): string {
+  return `${routes.books[lang]}${slug}/`;
+}
+
 export function categoryPath(lang: Lang, key: CategoryKey): string {
   const segment = lang === 'pt' ? 'categoria' : 'category';
   return `${routes.articles[lang]}${segment}/${categories[key].slug[lang]}/`;

@@ -1171,6 +1171,8 @@ describe('páginas institucionais — Onda 4', () => {
     ['sobre/index.html', 'en/about/index.html'],
     ['empresas/index.html', 'en/companies/index.html'],
     ['livros/index.html', 'en/books/index.html'],
+    ['livros/feedback-canvas/index.html', 'en/books/feedback-canvas/index.html'],
+    ['livros/resistencia-humana/index.html', 'en/books/resistencia-humana/index.html'],
   ];
 
   it('deve gerar Sobre, Empresas e Livros nos dois idiomas com hreflang cruzado quando o build termina', () => {
@@ -1187,7 +1189,7 @@ describe('páginas institucionais — Onda 4', () => {
     });
 
     // Assert
-    expect(crossLinks).toEqual([true, true, true]);
+    expect(crossLinks).toEqual([true, true, true, true, true]);
   });
 
   it('deve mostrar retrato, trajetória com link para o artigo, formação e princípios quando a página é o Sobre', () => {
@@ -1312,10 +1314,10 @@ describe('páginas institucionais — Onda 4', () => {
     expect(html).toMatch(/<img[^>]*alt="Logo: Granatum Financeiro"/);
   });
 
-  it('deve mostrar a capa de cada edição, azul na inglesa, quando a página é Livros', () => {
+  it('deve mostrar a capa de cada edição, azul na inglesa, quando a página é a do Feedback Canvas', () => {
     // Arrange
-    const pt = page('livros/index.html');
-    const en = page('en/books/index.html');
+    const pt = page('livros/feedback-canvas/index.html');
+    const en = page('en/books/feedback-canvas/index.html');
 
     // Act
     const cover = (html: string) => /<img[^>]*src="(\/_astro\/feedback-canvas-[a-z]+\.[^"]+)"/.exec(html)?.[1] ?? '';
@@ -1327,10 +1329,10 @@ describe('páginas institucionais — Onda 4', () => {
     expect(en).not.toContain('feedback-canvas-pt.');
   });
 
-  it('deve apontar para a edição de cada idioma na Amazon quando a página é Livros', () => {
+  it('deve apontar para a edição de cada idioma na Amazon quando a página é a do Feedback Canvas', () => {
     // Arrange
-    const pt = page('livros/index.html');
-    const en = page('en/books/index.html');
+    const pt = page('livros/feedback-canvas/index.html');
+    const en = page('en/books/feedback-canvas/index.html');
 
     // Act
     const amazon = (html: string) => [...new Set([...html.matchAll(/href="(https:\/\/www\.amazon[^"]+)"/g)].map((m) => m[1]))];
@@ -1339,6 +1341,31 @@ describe('páginas institucionais — Onda 4', () => {
     expect(amazon(pt)).toEqual(['https://www.amazon.com.br/Feedback-Canvas-cultura-feedback-organiza%C3%A7%C3%A3o-ebook/dp/B0FBGWMFSZ/']);
     expect(amazon(en)).toEqual(['https://www.amazon.com/dp/B0FNLM47WB/']);
     expect(en).toContain('Create a feedback culture in your organization');
+  });
+
+  it('deve listar os dois livros, com capa e link para a página de cada um, quando a página é Livros', () => {
+    // Act
+    const found = ['livros/index.html', 'en/books/index.html'].map((path) => {
+      const list = /<ul class="book-list"[\s\S]*?<\/ul>/.exec(page(path))?.[0] ?? '';
+      return { hrefs: [...list.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), covers: (list.match(/<img/g) ?? []).length };
+    });
+
+    // Assert
+    expect(found).toEqual([
+      { hrefs: ['/livros/resistencia-humana/', '/livros/feedback-canvas/'], covers: 2 },
+      { hrefs: ['/en/books/resistencia-humana/', '/en/books/feedback-canvas/'], covers: 2 },
+    ]);
+  });
+
+  it('deve omitir os botões quando o livro ainda não tem link de compra nem site', () => {
+    // Act
+    const html = page('livros/resistencia-humana/index.html');
+    const header = /<header class="book-header"[\s\S]*?<\/header>/.exec(html)?.[0] ?? '';
+
+    // Assert
+    expect(header).toContain('<h1');
+    expect(header).not.toContain('class="actions"');
+    expect(html).not.toContain('Comprar na Amazon');
   });
 });
 
@@ -1449,8 +1476,8 @@ describe('Palestras — mídias relacionadas', () => {
 
 describe('página do livro — estrutura como a da Mentoria', () => {
   const pages = [
-    ['livros/index.html', 'Método visual e prático', 'Artigos e mídias relacionados'],
-    ['en/books/index.html', 'A visual, practical method', 'Related articles and media'],
+    ['livros/feedback-canvas/index.html', 'Método visual e prático', 'Artigos e mídias relacionados'],
+    ['en/books/feedback-canvas/index.html', 'A visual, practical method', 'Related articles and media'],
   ] as const;
 
   it('deve ter conteúdo à esquerda e a capa do livro à direita, no lugar do call to action, sem a faixa final', () => {
