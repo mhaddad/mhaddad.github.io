@@ -42,6 +42,9 @@ timeline:
   - year: 2026
     title: Agentes de IA no Ateliê de Software
     text: Orquestração de agentes de IA no processo de desenvolvimento de software do Ateliê de Software.
+  - year: 2027
+    title: Lançamento do livro Resistência humana
+    text: Livro sobre cultura organizacional, liderança e transformação digital na era da IA.
 education:
   - degree: Bacharel em Ciência da Computação
     school: UNIFENAS
