@@ -7,6 +7,7 @@ import { SITE_NAME } from '../config';
 import { categories, type CategoryKey } from '../i18n/categories';
 import { t, type Lang } from '../i18n/ui';
 import { articleSlug, publishedArticles, type ArticleEntry } from './articles';
+import { bookSlug } from './books';
 import { patternSvg } from './patterns';
 
 export const OG_WIDTH = 1200;
@@ -28,6 +29,14 @@ export interface OgCard {
   category: CategoryKey;
 }
 
+export interface OgBook {
+  label: string;
+  title: string;
+  subtitle: string;
+  // Arquivo do mockup do livro no disco (PNG com fundo transparente).
+  file: string;
+}
+
 export type OgFormat = 'png' | 'jpg';
 
 // Arquivo da capa do artigo no disco, ou undefined quando ele não abre com imagem.
@@ -36,6 +45,18 @@ export type CoverFile = (entry: ArticleEntry) => string | undefined;
 /** Artigo com capa usa a própria capa como prévia (JPEG); sem capa, a arte gerada (PNG). */
 export function ogImagePath(lang: Lang, slug: string, format: OgFormat = 'png'): string {
   return lang === 'pt' ? `/og/artigos/${slug}.${format}` : `/og/en/articles/${slug}.${format}`;
+}
+
+/** Prévia da página de um livro: título e mockup da capa (JPEG). */
+export function ogBookPath(lang: Lang, slug: string): string {
+  return lang === 'pt' ? `/og/livros/${slug}.jpg` : `/og/en/books/${slug}.jpg`;
+}
+
+export function ogBookPaths(books: { id: string; data: { lang: Lang; title: string; subtitle: string } }[], file: (id: string) => string) {
+  return books.map(({ id, data }) => ({
+    params: { path: ogBookPath(data.lang, bookSlug({ id })).replace(/^\/og\//, '').replace(/\.jpg$/, '') },
+    props: { book: { label: t(data.lang, 'books.ogLabel'), title: data.title, subtitle: data.subtitle, file: file(id) } satisfies OgBook },
+  }));
 }
 
 function ogParam(lang: Lang, entry: ArticleEntry): string {
@@ -117,6 +138,45 @@ export async function renderOgImage(card: OgCard): Promise<Uint8Array> {
   };
   const svg = await satori(tree as Parameters<typeof satori>[0], { width: OG_WIDTH, height: OG_HEIGHT, fonts: loadFonts() });
   return new Resvg(svg).render().asPng();
+}
+
+const BOOK_COVER_WIDTH = 580;
+
+/** Título à esquerda e mockup do livro à direita, no formato da prévia (1200×630). */
+export async function renderOgBook(book: OgBook): Promise<Buffer> {
+  const tree = {
+    type: 'div',
+    props: {
+      style: { width: OG_WIDTH, height: OG_HEIGHT, display: 'flex', background: OG_COLORS.bg, color: OG_COLORS.text, fontFamily: 'Fraunces' },
+      children: {
+        type: 'div',
+        props: {
+          style: { display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '72px 0 72px 72px', width: 580 },
+          children: [
+            { type: 'div', props: { style: { ...mono, color: OG_COLORS.accent }, children: book.label } },
+            {
+              type: 'div',
+              props: {
+                style: { display: 'flex', flexDirection: 'column', gap: 24 },
+                children: [
+                  { type: 'div', props: { style: { fontSize: 72, lineHeight: 1.05 }, children: book.title } },
+                  { type: 'div', props: { style: { fontSize: 30, lineHeight: 1.3, color: OG_COLORS.muted }, children: book.subtitle } },
+                ],
+              },
+            },
+            { type: 'div', props: { style: { ...mono, color: OG_COLORS.muted }, children: SITE_NAME } },
+          ],
+        },
+      },
+    },
+  };
+  const svg = await satori(tree as Parameters<typeof satori>[0], { width: OG_WIDTH, height: OG_HEIGHT, fonts: loadFonts() });
+  const cover = await sharp(book.file).resize({ width: BOOK_COVER_WIDTH }).png().toBuffer({ resolveWithObject: true });
+  return sharp(new Resvg(svg).render().asPng())
+    .composite([{ input: cover.data, left: OG_WIDTH - BOOK_COVER_WIDTH - 20, top: Math.round((OG_HEIGHT - cover.info.height) / 2) }])
+    .flatten({ background: OG_COLORS.bg })
+    .jpeg({ quality: 88, mozjpeg: true })
+    .toBuffer();
 }
 
 // O WhatsApp deixa de mostrar a miniatura de imagens grandes: JPEG de até ~300 KB.

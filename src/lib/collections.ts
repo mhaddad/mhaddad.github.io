@@ -81,6 +81,13 @@ export async function getAbout(lang: Lang): Promise<About> {
   return entries.find((entry) => entry.data.lang === lang)!;
 }
 
+/** Arquivo do mockup do livro no disco, para a prévia do WhatsApp e do LinkedIn. */
+export function bookCoverFile(book: Book): string {
+  const { fsPath } = book.data.cover as ImageMetadata & { fsPath?: string };
+  if (!fsPath) throw new Error(`Livro ${book.id}: capa sem arquivo no disco`);
+  return fsPath;
+}
+
 export async function getBooks(lang: Lang): Promise<Book[]> {
   const [all, articles, talks] = await Promise.all([getCollection('books'), getAllArticles(), getAllTalks()]);
   validateBooks(all, articles, new Set(talks.map((talk) => talk.id)));

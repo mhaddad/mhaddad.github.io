@@ -1357,6 +1357,18 @@ describe('páginas institucionais — Onda 4', () => {
     ]);
   });
 
+  it('deve usar a prévia com a capa como og:image quando a página é de um livro', () => {
+    // Arrange
+    const pages = { 'livros/resistencia-humana': 'og/livros/resistencia-humana.jpg', 'en/books/feedback-canvas': 'og/en/books/feedback-canvas.jpg' };
+
+    // Act
+    const images = Object.keys(pages).map((path) => /<meta property="og:image" content="([^"]+)">/.exec(page(`${path}/index.html`))?.[1]);
+
+    // Assert
+    expect(images).toEqual(Object.values(pages).map((file) => `${SITE}/${file}`));
+    expect(Object.values(pages).every(exists)).toBe(true);
+  });
+
   it('deve omitir os botões quando o livro ainda não tem link de compra nem site', () => {
     // Act
     const html = page('livros/resistencia-humana/index.html');

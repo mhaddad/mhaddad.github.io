@@ -8,6 +8,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { bookPath, routePath } from '../i18n/routes';
 import { otherLang, t, type Lang } from '../i18n/ui';
 import { bookSlug } from '../lib/books';
+import { ogBookPath } from '../lib/og';
 import { getAllArticles, getAllTalks, type Book } from '../lib/collections';
 import { relatedArticlesFor } from '../lib/services';
 
@@ -23,7 +24,13 @@ const relatedArticles = relatedArticlesFor(book, articles);
 const relatedMedia = relatedTalks.flatMap((id) => talks.filter((talk) => talk.id === id));
 ---
 
-<BaseLayout lang={lang} title={title} description={description} alternatePath={bookPath(otherLang(lang), bookSlug(book))}>
+<BaseLayout
+  lang={lang}
+  title={title}
+  description={description}
+  alternatePath={bookPath(otherLang(lang), bookSlug(book))}
+  image={ogBookPath(lang, bookSlug(book))}
+>
   <div class="container book-grid">
     <div class="content">
       <header class="book-header">
