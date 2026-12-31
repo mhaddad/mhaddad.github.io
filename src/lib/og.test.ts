@@ -1,6 +1,6 @@
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { ogCoverPaths, ogImagePath, ogPaths, renderOgCover } from './og';
+import { ogCoverPaths, ogImagePath, ogPaths, renderOgCover, renderOgImage } from './og';
 
 describe('ogImagePath', () => {
   it('deve seguir o caminho do artigo em cada idioma quando recebe o slug', () => {
@@ -66,5 +66,14 @@ describe('prévia com a capa do artigo', () => {
     // Assert
     expect([width, height, format]).toEqual([1200, 630, 'jpeg']);
     expect(jpeg.length).toBeLessThan(300 * 1024);
+  });
+});
+
+describe('renderOgImage', () => {
+  // Com o fflate 0.8.x a fonte não é lida e toda letra vira o mesmo quadradinho.
+  it('deve desenhar as letras quando o título muda', async () => {
+    const card = (title: string) => renderOgImage({ label: 'Gestão', title, category: 'gestao' });
+    const [a, b] = await Promise.all([card('AAAA'), card('BBBB')]);
+    expect(Buffer.from(a).equals(Buffer.from(b))).toBe(false);
   });
 });
